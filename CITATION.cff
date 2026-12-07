@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Research artifact for a draft manuscript; not yet submitted."
+message: "If you use this repository or reference our audit, please cite the arXiv preprint below."
 title: "What Does Skill Lift Actually Measure? A Source-Code-Level Audit and Noise-Aware Reanalysis of SkillsBench"
 type: software
 authors:
@@ -10,4 +10,19 @@ authors:
     given-names: Zhen
     affiliation: National University of Singapore
 license: MIT
+url: "https://arxiv.org/abs/2611.33943"
 repository-code: "https://github.com/rrrrr4788/skillsbench-lift-reanalysis"
+preferred-citation:
+  type: article
+  authors:
+    - family-names: Zhang
+      given-names: Haozhe
+    - family-names: Long
+      given-names: Zhen
+  title: "What Does Skill Lift Actually Measure? A Source-Code-Level Audit and Noise-Aware Reanalysis of SkillsBench"
+  year: 2026
+  doi: "10.48550/arXiv.2611.33943"
+  url: "https://arxiv.org/abs/2611.33943"
+  identifiers:
+    - type: other
+      value: "arXiv:2611.33943"
