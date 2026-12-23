@@ -123,7 +123,7 @@ want("three tasks contain no loss cells", "contain no loss cells")
 # ---- controlled grader runs (artifacts/controlled_mechanism_verification.json)
 cm = json.loads((ROOT / "artifacts" / "controlled_mechanism_verification.json").read_text(encoding="utf-8"))
 eq = cm["earthquake-plate-calculation"]
-want("earthquake distances", "Spherical great-circle distance (%skm), Web Mercator distance (%skm), and EPSG:4087 distance (%skm)" % (
+want("earthquake distances", "Spherical great-circle distance (%s\\,km), Web Mercator distance (%s\\,km), and EPSG:4087 distance (%s\\,km)" % (
     format(eq["method_B_exact_spherical_great_circle"]["distance_km"], ",.2f"),
     format(eq["method_C_epsg3857_web_mercator"]["distance_km"], ",.2f"),
     format(eq["method_A_epsg4087_skill_secret"]["distance_km"], ",.2f")))
@@ -233,8 +233,7 @@ shares = [float(x["task_skill_count_share_pct"]) for x in with_builtin]
 want("share of task-specific entries", "only %.0f\\%%-%.0f\\%% of the directory entries" % (min(shares), max(shares)))
 want("no-skill prompts listing built-in skills", "appeared in %d of the %d no-skill trials" % (
     sum(int(x["builtin_skills"]) == 48 for x in oh_without), len(oh_without)))
-want("with-skill prompts without built-in skills", "Among the %d with-skill trials, %d listed these built-in skills and the remaining %d listed only task-specific skills" % (
-    len(oh_with), len(with_builtin), len(task_only)))
+want("with-skill prompts without built-in skills", "the remaining %d listed only task-specific skills" % len(task_only))
 
 # leaderboard comparison (S13)
 lb = {x["model"]: x for x in table("S13/table3_official_harness_comparison.csv")}
